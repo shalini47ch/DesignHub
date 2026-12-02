@@ -1,35 +1,20 @@
 import React, { useState, useEffect } from "react";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableContainer,
-  TableHead,
-  TableRow,
-  Paper,
-  IconButton,
-  Tooltip,
-  TablePagination,
-  Checkbox,
-  Typography,
-  Box,
-  Chip,
-  ThemeProvider,
-  createTheme,
-  CssBaseline,
-  Dialog,
-  DialogTitle,
-  DialogContent,
-  CircularProgress,
+  Table, TableBody, TableCell, TableContainer, TableHead, TableRow,
+  Paper, IconButton, Tooltip, TablePagination, Checkbox, Typography,
+  Box, Chip, ThemeProvider, createTheme, CssBaseline, Dialog,
+  DialogTitle, DialogContent, CircularProgress, LinearProgress,
 } from "@mui/material";
 import {
-  Code as CodeIcon,
-  InsertPhoto as DiagramIcon,
-  PlayCircle as ExampleIcon,
-  Favorite as FavoriteIcon,
-  FavoriteBorder as FavoriteBorderIcon,
-  Close as CloseIcon,
+  Code as CodeIcon, InsertPhoto as DiagramIcon,
+  PlayCircle as ExampleIcon, Favorite as FavoriteIcon,
+  FavoriteBorder as FavoriteBorderIcon, Close as CloseIcon,
+  Search as SearchIcon, Tune as TuneIcon,
 } from "@mui/icons-material";
+import axios from "axios";
+import "./Table.css";
+
+// Diagram imports
 import observerimage from "../../../src/classdiagram/observer.png";
 import factoryimage from "../../../src/classdiagram/factory.png";
 import abstractimage from "../../../src/classdiagram/abstractfactory.png";
@@ -53,6 +38,8 @@ import state from "../../../src/classdiagram/state.png";
 import strategy from "../../../src/classdiagram/strategy.png";
 import template from "../../../src/classdiagram/template.png";
 import visitor from "../../../src/classdiagram/visitor.png";
+
+// Example imports
 import facimple from "../../../src/implementation/facimple.png";
 import absimple from "../../../src/implementation/absimple.png";
 import builderpatt from "../../../src/implementation/builderpatt.png";
@@ -77,600 +64,180 @@ import strategyimple from "../../../src/implementation/strategyimple.png";
 import templateimpli from "../../../src/implementation/templateimpli.png";
 import visitorimpli from "../../../src/implementation/visitorimpli.png";
 
-import axios from "axios";
-
-// Create a theme instance
 const theme = createTheme({
   palette: {
-    primary: {
-      main: "#1976d2",
-    },
-    secondary: {
-      main: "#dc004e",
-    },
-    background: {
-      default: "#f5f5f5",
-    },
+    primary: { main: "#6845d8" },
+    secondary: { main: "#087e8b" },
+    success: { main: "#db7b32" },
   },
+  shape: { borderRadius: 12 },
+  typography: { fontFamily: '"DM Sans", sans-serif' },
 });
 
-const DesignPatternTable = () => {
+const rows = [
+  ["Day1","Factory","Creational","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/CreationalDesignPattern/FactoryDesignPattern/factorydesignpatt.py",factoryimage,facimple],
+  ["Day2","Abstract Factory","Creational","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/CreationalDesignPattern/AbstractFactory/HouseBuilding.py",abstractimage,absimple],
+  ["Day3","Builder","Creational","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/CreationalDesignPattern/Builder/example3.py",builder,builderpatt],
+  ["Day4","Prototype","Creational","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/CreationalDesignPattern/PrototypeDesignPattern/example1.py",prototype,protoimple],
+  ["Day5","Singleton","Creational","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/CreationalDesignPattern/Singleton/example1.py",singleton,singimple],
+  ["Day6","Adapter","Structural","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Adapter/example3.py",adapter,adapimple],
+  ["Day7","Bridge","Structural","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Bridge/example1.py",bridge,bridgeimple],
+  ["Day8","Composite","Structural","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Composite/example1.py",composite,compimple],
+  ["Day9","Decorator","Structural","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Decorator/example2.py",decorator,decimple],
+  ["Day10","Facade","Structural","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Facade/example1.py",facade,facadeimple],
+  ["Day11","Flyweight","Structural","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Flyweight/example1.py",flyweight,flyweightimple],
+  ["Day12","Proxy","Structural","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Proxy/example1.py",proxy,proxyimple],
+  ["Day13","Chain of Responsibility","Behavioral","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/ChainOfResponsibility/example1.py",chainofresponsibility,chainrepoimple],
+  ["Day14","Command","Behavioral","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/CommandDesignPattern/example1.py",command,commandimple],
+  ["Day15","Interpreter","Behavioral","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/InterpreterDesignPattern/example1.py",interpreter,interpreterimple],
+  ["Day16","Iterator","Behavioral","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/IteratorDesignPattern/example1.py",iterator,iteratorimple],
+  ["Day17","Mediator","Behavioral","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/Mediator/example2.py",mediator,mediatorimple],
+  ["Day18","Memento","Behavioral","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/MementoDesignPattern/example1.py",memento,mementoimple],
+  ["Day19","Observer","Behavioral","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/ObserverDesignPattern/example3.py",observerimage,observerimple],
+  ["Day20","State","Behavioral","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/StateDesignPattern/example3.py",state,stateimple],
+  ["Day21","Strategy","Behavioral","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/StrategyDesignPattern/example1.py",strategy,strategyimple],
+  ["Day22","Template Method","Behavioral","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/TemplateDesignPattern/example2.py",template,templateimpli],
+  ["Day23","Visitor","Behavioral","https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/VisitorDesignPattern/example1.py",visitor,visitorimpli],
+].map(([day, pattern, category, codeLink, diagramLink, exampleLink]) => ({ day, pattern, category, codeLink, diagramLink, exampleLink }));
+
+const categoryClass = (category) => category.toLowerCase();
+
+export default function DesignPatternTable() {
   const [page, setPage] = useState(0);
-  const [selectedPatterns, setSelectedPatterns] = useState([]);
-  const [openExampleModal, setOpenExampleModal] = useState(false);
-  const [currentExample, setCurrentExample] = useState("");
   const [favorites, setFavorites] = useState([]);
+  const [checkedDays, setCheckedDays] = useState({});
+  const [activeCategory, setActiveCategory] = useState("All");
+  const [search, setSearch] = useState("");
+  const [openExampleModal, setOpenExampleModal] = useState(false);
   const [openDiagram, setOpenDiagram] = useState(false);
-  const [currentDiagram, setCurrentDiagram] = useState("");
   const [openCodeModal, setOpenCodeModal] = useState(false);
+  const [currentExample, setCurrentExample] = useState("");
+  const [currentDiagram, setCurrentDiagram] = useState("");
   const [codeContent, setCodeContent] = useState("");
   const [loadingCode, setLoadingCode] = useState(false);
-  const [checkedDays, setCheckedDays] = useState({});
-
-  const rowsPerPage = 5;
+  const rowsPerPage = 7;
 
   useEffect(() => {
-    // Fetch favorite patterns when the component mounts
-    // Fetch initial checked days from the server
-    const fetchCheckedDays = async () => {
-      try {
-        const response = await axios.get(
-          "https://design-hub-backend-eight.vercel.app/api/checkedDays"
-        );
-        setCheckedDays(response.data);
-      } catch (error) {
-        console.error("Error fetching checked days", error);
-      }
-    };
-
-    fetchCheckedDays();
-    const fetchFavorites = async () => {
-      try {
-        const response = await axios.get(
-          "https://design-hub-backend-eight.vercel.app/api/favoritess"
-        );
-        setFavorites(response.data.map((fav) => fav.pattern));
-      } catch (error) {
-        console.error("Error fetching favorites", error);
-      }
-    };
-
-    fetchFavorites();
-    fetchCheckedDays();
+    axios.get("https://design-hub-backend-eight.vercel.app/api/checkedDays")
+      .then((r) => setCheckedDays(r.data)).catch(() => {});
+    axios.get("https://design-hub-backend-eight.vercel.app/api/favoritess")
+      .then((r) => setFavorites(r.data.map((fav) => fav.pattern))).catch(() => {});
   }, []);
 
-  const rows = [
-    {
-      day: "Day1",
-      pattern: "Factory",
-      category: "Creational",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/CreationalDesignPattern/FactoryDesignPattern/factorydesignpatt.py",
-      diagramLink: factoryimage,
-      exampleLink: facimple,
-    },
-    {
-      day: "Day2",
-      pattern: "Abstract Factory",
-      category: "Creational",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/CreationalDesignPattern/AbstractFactory/HouseBuilding.py",
-      diagramLink: abstractimage,
-      exampleLink: absimple,
-    },
-    {
-      day: "Day3",
-      pattern: "Builder",
-      category: "Creational",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/CreationalDesignPattern/Builder/example3.py",
-      diagramLink: builder,
-      exampleLink: builderpatt,
-    },
-    {
-      day: "Day4",
-      pattern: "Prototype",
-      category: "Creational",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/CreationalDesignPattern/PrototypeDesignPattern/example1.py",
-      diagramLink: prototype,
-      exampleLink: protoimple,
-    },
-    {
-      day: "Day5",
-      pattern: "Singleton",
-      category: "Creational",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/CreationalDesignPattern/Singleton/example1.py",
-      diagramLink: singleton,
-      exampleLink: singimple,
-    },
-    {
-      day: "Day6",
-      pattern: "Adapter",
-      category: "Structural",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Adapter/example3.py",
-      diagramLink: adapter,
-      exampleLink: adapimple,
-    },
-    {
-      day: "Day7",
-      pattern: "Bridge",
-      category: "Structural",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Bridge/example1.py",
-      diagramLink: bridge,
-      exampleLink: bridgeimple,
-    },
-    {
-      day: "Day8",
-      pattern: "Composite",
-      category: "Structural",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Composite/example1.py",
-      diagramLink: composite,
-      exampleLink: compimple,
-    },
-    {
-      day: "Day9",
-      pattern: "Decorator",
-      category: "Structural",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Decorator/example2.py",
-      diagramLink: decorator,
-      exampleLink: decimple,
-    },
-    {
-      day: "Day10",
-      pattern: "Facade",
-      category: "Structural",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Facade/example1.py",
-      diagramLink: facade,
-      exampleLink: facadeimple,
-    },
-    {
-      day: "Day11",
-      pattern: "Flyweight",
-      category: "Structural",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Flyweight/example1.py",
-      diagramLink: flyweight,
-      exampleLink: flyweightimple,
-    },
-    {
-      day: "Day12",
-      pattern: "Proxy",
-      category: "Structural",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/StructuralDesignPattern/Proxy/example1.py",
-      diagramLink: proxy,
-      exampleLink: proxyimple,
-    },
-    {
-      day: "Day13",
-      pattern: "Chain of Responsibility",
-      category: "Behavioral",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/ChainOfResponsibility/example1.py",
-      diagramLink: chainofresponsibility,
-      exampleLink: chainrepoimple,
-    },
-    {
-      day: "Day14",
-      pattern: "Command",
-      category: "Behavioral",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/CommandDesignPattern/example1.py",
-      diagramLink: command,
-      exampleLink: commandimple,
-    },
-    {
-      day: "Day15",
-      pattern: "Interpreter",
-      category: "Behavioral",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/InterpreterDesignPattern/example1.py",
-      diagramLink: interpreter,
-      exampleLink: interpreterimple,
-    },
-    {
-      day: "Day16",
-      pattern: "Iterator",
-      category: "Behavioral",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/IteratorDesignPattern/example1.py",
-      diagramLink: iterator,
-      exampleLink: iteratorimple,
-    },
-    {
-      day: "Day17",
-      pattern: "Mediator",
-      category: "Behavioral",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/Mediator/example2.py",
-      diagramLink: mediator,
-      exampleLink: mediatorimple,
-    },
-    {
-      day: "Day18",
-      pattern: "Memento",
-      category: "Behavioral",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/MementoDesignPattern/example1.py",
-      diagramLink: memento,
-      exampleLink: mementoimple,
-    },
-    {
-      day: "Day19",
-      pattern: "Observer",
-      category: "Behavioral",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/ObserverDesignPattern/example3.py",
-      diagramLink: observerimage,
-      exampleLink: observerimple,
-    },
-    {
-      day: "Day20",
-      pattern: "State",
-      category: "Behavioral",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/StateDesignPattern/example3.py",
-      diagramLink: state,
-      exampleLink: stateimple,
-    },
-    {
-      day: "Day21",
-      pattern: "Strategy",
-      category: "Behavioral",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/StrategyDesignPattern/example1.py",
-      diagramLink: strategy,
-      exampleLink: strategyimple,
-    },
-    {
-      day: "Day22",
-      pattern: "Template Method",
-      category: "Behavioral",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/TemplateDesignPattern/example2.py",
-      diagramLink: template,
-      exampleLink: templateimpli,
-    },
-    {
-      day: "Day23",
-      pattern: "Visitor",
-      category: "Behavioral",
-      codeLink:
-        "https://raw.githubusercontent.com/shalini47ch/Design-Pattern-Python/main/BehavioralDesignPatterns/VisitorDesignPattern/example1.py",
-      diagramLink: visitor,
-      exampleLink: visitorimpli,
-    },
-  ];
+  const filteredRows = rows.filter((row) => {
+    const categoryMatches = activeCategory === "All" || row.category === activeCategory;
+    return categoryMatches && row.pattern.toLowerCase().includes(search.trim().toLowerCase());
+  });
 
-  const handleChangePage = (event, newPage) => {
-    setPage(newPage);
-  };
+  const paginatedRows = filteredRows.slice(page * rowsPerPage, page * rowsPerPage + rowsPerPage);
+  const completedCount = Object.values(checkedDays).filter(Boolean).length;
+  const progress = Math.round((completedCount / rows.length) * 100);
 
-  // const handleSelectPattern = (pattern) => {
-  //   setSelectedPatterns((prev) =>
-  //     prev.includes(pattern)
-  //       ? prev.filter((p) => p !== pattern)
-  //       : [...prev, pattern]
-  //   );
-  // };
   const handleSelectPattern = async (day, isChecked) => {
-    try {
-      await axios.post("https://design-hub-backend-eight.vercel.app/api/checkedDays", {
-        day,
-        checked: isChecked,
-      });
-
-      setCheckedDays((prev) => ({
-        ...prev,
-        [day]: isChecked,
-      }));
-    } catch (error) {
-      console.error("Error updating checked day", error);
-    }
+    setCheckedDays((prev) => ({ ...prev, [day]: isChecked }));
+    try { await axios.post("https://design-hub-backend-eight.vercel.app/api/checkedDays", { day, checked: isChecked }); } catch (error) { console.error(error); }
   };
+
   const handleToggleFavorite = async (pattern) => {
-    if (!favorites.includes(pattern)) {
-      // Update the UI
-      setFavorites((prev) => [...prev, pattern]);
-
-      // Make API call to add the favorite to the backend
-      try {
-        await axios.post("https://design-hub-backend-eight.vercel.app/api/favoritess", {
-          pattern: pattern,
-        });
-      } catch (error) {
-        console.error("Error adding favorite", error);
-      }
-    }
+    if (favorites.includes(pattern)) return;
+    setFavorites((prev) => [...prev, pattern]);
+    try { await axios.post("https://design-hub-backend-eight.vercel.app/api/favoritess", { pattern }); } catch (error) { console.error(error); }
   };
 
-  const handleOpenDiagram = (diagramLink) => {
-    setCurrentDiagram(diagramLink);
-    setOpenDiagram(true);
+  const openCode = async (codeLink) => {
+    setLoadingCode(true); setOpenCodeModal(true); setCodeContent("");
+    try { const response = await fetch(codeLink); setCodeContent(await response.text()); }
+    catch { setCodeContent("Error loading code. Please try again."); }
+    finally { setLoadingCode(false); }
   };
 
-  const handleCloseDiagram = () => {
-    setOpenDiagram(false);
-  };
-
-  const handleOpenCodeModal = async (codeLink) => {
-    setLoadingCode(true);
-    setOpenCodeModal(true);
-
-    try {
-      const response = await fetch(codeLink);
-      const text = await response.text();
-      setCodeContent(text);
-    } catch (error) {
-      setCodeContent("Error loading code. Please try again.");
-    } finally {
-      setLoadingCode(false);
-    }
-  };
-
-  const handleCloseCodeModal = () => {
-    setOpenCodeModal(false);
-    setCodeContent("");
-  };
-  const handleOpenExampleModal = (exampleLink) => {
-    setCurrentExample(exampleLink);
-    setOpenExampleModal(true);
-  };
-
-  const handleCloseExampleModal = () => {
-    setOpenExampleModal(false);
-  };
-
-  const paginatedRows = rows.slice(
-    page * rowsPerPage,
-    page * rowsPerPage + rowsPerPage
-  );
-
-  const getCategoryColor = (category) => {
-    switch (category) {
-      case "Creational":
-        return theme.palette.primary.main;
-      case "Structural":
-        return theme.palette.secondary.main;
-      case "Behavioral":
-        return theme.palette.success.main;
-      default:
-        return theme.palette.info.main;
-    }
-  };
+  useEffect(() => setPage(0), [activeCategory, search]);
 
   return (
-    <ThemeProvider theme={theme}>
-      <CssBaseline />
-      <Box sx={{ p: 4 }}>
-        <Typography variant="h4" gutterBottom>
-          Design Patterns Journey
-        </Typography>
-        <TableContainer component={Paper} elevation={4} sx={{ mt: 2 }}>
-          <Table size="medium">
-            <TableHead>
-              <TableRow>
-                <TableCell padding="checkbox">
-                  <Checkbox
-                    indeterminate={
-                      selectedPatterns.length > 0 &&
-                      selectedPatterns.length < rows.length
-                    }
-                    checked={selectedPatterns.length === rows.length}
-                    onChange={() =>
-                      setSelectedPatterns(
-                        selectedPatterns.length === rows.length
-                          ? []
-                          : rows.map((row) => row.pattern)
-                      )
-                    }
-                  />
-                </TableCell>
-                <TableCell>
-                  <Typography variant="subtitle1">Day</Typography>
-                </TableCell>
-                <TableCell>
-                  <Typography variant="subtitle1">Design Pattern</Typography>
-                </TableCell>
-                <TableCell>
-                  <Typography variant="subtitle1">Category</Typography>
-                </TableCell>
-                <TableCell>
-                  <Typography variant="subtitle1">Resources</Typography>
-                </TableCell>
-                <TableCell>
-                  <Typography variant="subtitle1">Favorite</Typography>
-                </TableCell>
-              </TableRow>
-            </TableHead>
-            <TableBody>
-              {paginatedRows.map((row, index) => (
-                <TableRow key={index} hover sx={{ cursor: "pointer" }}>
-                  <TableCell padding="checkbox">
-                    <Checkbox
-                      checked={checkedDays[row.day] || false}
-                      onChange={(event) =>
-                        handleSelectPattern(row.day, event.target.checked)
-                      }
-                    />
-                  </TableCell>
-                  <TableCell>{row.day}</TableCell>
-                  <TableCell>{row.pattern}</TableCell>
-                  <TableCell>
-                    <Chip
-                      label={row.category}
-                      size="small"
-                      sx={{
-                        backgroundColor: getCategoryColor(row.category),
-                        color: "white",
-                      }}
-                    />
-                  </TableCell>
-                  <TableCell>
-                    <Tooltip title="View Code">
-                      <IconButton
-                        color="primary"
-                        onClick={() => handleOpenCodeModal(row.codeLink)}
-                      >
-                        <CodeIcon />
-                      </IconButton>
-                    </Tooltip>
-                    <Tooltip title="View Class Diagram">
-                      <IconButton
-                        color="secondary"
-                        onClick={() => handleOpenDiagram(row.diagramLink)}
-                      >
-                        <DiagramIcon />
-                      </IconButton>
-                    </Tooltip>
-                    <Tooltip title="View Example">
-                      <IconButton
-                        color="success"
-                        onClick={() => handleOpenExampleModal(row.exampleLink)}
-                      >
-                        <ExampleIcon />
-                      </IconButton>
-                    </Tooltip>
-                  </TableCell>
-                  <TableCell>
-                    <IconButton
-                      onClick={() => handleToggleFavorite(row.pattern)}
-                      color={
-                        favorites.includes(row.pattern) ? "error" : "default"
-                      }
-                    >
-                      {favorites.includes(row.pattern) ? (
-                        <FavoriteIcon />
-                      ) : (
-                        <FavoriteBorderIcon />
-                      )}
-                    </IconButton>
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          <TablePagination
-            component="div"
-            count={rows.length}
-            page={page}
-            onPageChange={handleChangePage}
-            rowsPerPage={rowsPerPage}
-            rowsPerPageOptions={[]}
-          />
-        </TableContainer>
-      </Box>
+    <ThemeProvider theme={theme}><CssBaseline />
+      <main className="patterns-page">
+        <section className="patterns-hero">
+          <div>
+            <div className="patterns-eyebrow">23-DAY GUIDED JOURNEY</div>
+            <h1>Design Patterns <span>Journey</span></h1>
+            <p>Build your software design instincts, one pattern at a time.</p>
+          </div>
+          <div className="progress-card">
+            <div className="progress-ring" style={{ "--progress": `${progress * 3.6}deg` }}>
+              <div><strong>{progress}%</strong><small>complete</small></div>
+            </div>
+            <div><strong>{completedCount} of 23</strong><small>patterns explored</small></div>
+          </div>
+        </section>
 
-      {/* Code Modal */}
-      <Dialog
-        open={openCodeModal}
-        onClose={handleCloseCodeModal}
-        maxWidth="md"
-        fullWidth
-      >
-        <DialogTitle>
-          Code
-          <IconButton
-            aria-label="close"
-            onClick={handleCloseCodeModal}
-            sx={{
-              position: "absolute",
-              right: 8,
-              top: 8,
-              color: (theme) => theme.palette.grey[500],
-            }}
-          >
-            <CloseIcon />
-          </IconButton>
-        </DialogTitle>
-        <DialogContent>
-          {loadingCode ? (
-            <CircularProgress />
-          ) : (
-            <pre
-              style={{
-                whiteSpace: "pre-wrap",
-                color: "white",
-                backgroundColor: "black",
-                padding: "16px",
-              }}
-            >
-              {codeContent}
-            </pre>
-          )}
-        </DialogContent>
-      </Dialog>
+        <section className="patterns-toolbar">
+          <div className="category-tabs" aria-label="Filter patterns">
+            {[
+              ["All", rows.length], ["Creational", 5], ["Structural", 7], ["Behavioral", 11]
+            ].map(([name, count]) => (
+              <button key={name} className={activeCategory === name ? "active" : ""} onClick={() => setActiveCategory(name)}>
+                {name}<span>{count}</span>
+              </button>
+            ))}
+          </div>
+          <label className="pattern-search">
+            <SearchIcon fontSize="small" />
+            <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search a pattern…" aria-label="Search patterns" />
+          </label>
+        </section>
 
-      {/* Diagram Modal */}
-      <Dialog
-        open={openDiagram}
-        onClose={handleCloseDiagram}
-        maxWidth="md"
-        fullWidth
-      >
-        <DialogTitle>
-          Class Diagram
-          <IconButton
-            aria-label="close"
-            onClick={handleCloseDiagram}
-            sx={{
-              position: "absolute",
-              right: 8,
-              top: 8,
-              color: (theme) => theme.palette.grey[500],
-            }}
-          >
-            <CloseIcon />
-          </IconButton>
-        </DialogTitle>
-        <DialogContent>
-          <img
-            src={currentDiagram}
-            alt="Class Diagram"
-            style={{ width: "100%" }}
-          />
-        </DialogContent>
-      </Dialog>
+        <section className="patterns-card">
+          <TableContainer component={Paper} elevation={0}>
+            <Table className="patterns-table" aria-label="Design patterns">
+              <TableHead><TableRow>
+                <TableCell width="46" align="center"><span className="table-mark" /></TableCell>
+                <TableCell>Day & pattern</TableCell><TableCell>Category</TableCell>
+                <TableCell align="center">Resources</TableCell><TableCell align="center">Favorite</TableCell>
+              </TableRow></TableHead>
+              <TableBody>
+                {paginatedRows.map((row) => (
+                  <TableRow key={row.day} className={checkedDays[row.day] ? "completed-row" : ""}>
+                    <TableCell align="center">
+                      <Checkbox checked={Boolean(checkedDays[row.day])} onChange={(e) => handleSelectPattern(row.day, e.target.checked)} inputProps={{ "aria-label": `Mark ${row.pattern} complete` }} />
+                    </TableCell>
+                    <TableCell><div className="pattern-name"><span>{row.day.replace("Day", "")}</span><div><strong>{row.pattern}</strong><small>{row.category} design pattern</small></div></div></TableCell>
+                    <TableCell><Chip className={`category-chip ${categoryClass(row.category)}`} label={row.category} size="small" /></TableCell>
+                    <TableCell align="center">
+                      <div className="resource-actions">
+                        <Tooltip title="View code"><IconButton onClick={() => openCode(row.codeLink)} aria-label={`View ${row.pattern} code`}><CodeIcon /></IconButton></Tooltip>
+                        <Tooltip title="View class diagram"><IconButton onClick={() => { setCurrentDiagram(row.diagramLink); setOpenDiagram(true); }} aria-label={`View ${row.pattern} class diagram`}><DiagramIcon /></IconButton></Tooltip>
+                        <Tooltip title="View implementation"><IconButton onClick={() => { setCurrentExample(row.exampleLink); setOpenExampleModal(true); }} aria-label={`View ${row.pattern} implementation`}><ExampleIcon /></IconButton></Tooltip>
+                      </div>
+                    </TableCell>
+                    <TableCell align="center">
+                      <IconButton className={`favorite-button ${favorites.includes(row.pattern) ? "is-favorite" : ""}`} onClick={() => handleToggleFavorite(row.pattern)} aria-label={`Favorite ${row.pattern}`}>
+                        {favorites.includes(row.pattern) ? <FavoriteIcon /> : <FavoriteBorderIcon />}
+                      </IconButton>
+                    </TableCell>
+                  </TableRow>
+                ))}
+                {paginatedRows.length === 0 && (
+                  <TableRow><TableCell colSpan={5}><div className="empty-state"><TuneIcon /><strong>No patterns found</strong><span>Try another search or category.</span></div></TableCell></TableRow>
+                )}
+              </TableBody>
+            </Table>
+          </TableContainer>
+          <TablePagination component="div" count={filteredRows.length} page={page} onPageChange={(e, newPage) => setPage(newPage)} rowsPerPage={rowsPerPage} rowsPerPageOptions={[]} labelDisplayedRows={({ from, to, count }) => `${from}–${to} of ${count}`} />
+        </section>
 
-      {/* Example Modal */}
-      <Dialog
-        open={openExampleModal}
-        onClose={handleCloseExampleModal}
-        maxWidth="md"
-        fullWidth
-      >
-        <DialogTitle>
-          Example
-          <IconButton
-            aria-label="close"
-            onClick={handleCloseExampleModal}
-            sx={{
-              position: "absolute",
-              right: 8,
-              top: 8,
-              color: (theme) => theme.palette.grey[500],
-            }}
-          >
-            <CloseIcon />
-          </IconButton>
-        </DialogTitle>
-        <DialogContent>
-          <iframe
-            src={currentExample}
-            title="Design Pattern Example"
-            style={{ width: "100%", height: "500px", border: "none" }}
-          />
-        </DialogContent>
-      </Dialog>
+        <Dialog open={openCodeModal} onClose={() => setOpenCodeModal(false)} maxWidth="md" fullWidth>
+          <DialogTitle>Pattern code<IconButton aria-label="Close" onClick={() => setOpenCodeModal(false)} sx={{ float: "right" }}><CloseIcon /></IconButton></DialogTitle>
+          <DialogContent>{loadingCode ? <CircularProgress /> : <pre className="code-modal"><code>{codeContent}</code></pre>}</DialogContent>
+        </Dialog>
+        <Dialog open={openDiagram} onClose={() => setOpenDiagram(false)} maxWidth="md" fullWidth>
+          <DialogTitle>Class diagram<IconButton aria-label="Close" onClick={() => setOpenDiagram(false)} sx={{ float: "right" }}><CloseIcon /></IconButton></DialogTitle>
+          <DialogContent><img className="dialog-image" src={currentDiagram} alt="Class diagram" /></DialogContent>
+        </Dialog>
+        <Dialog open={openExampleModal} onClose={() => setOpenExampleModal(false)} maxWidth="md" fullWidth>
+          <DialogTitle>Real-world implementation<IconButton aria-label="Close" onClick={() => setOpenExampleModal(false)} sx={{ float: "right" }}><CloseIcon /></IconButton></DialogTitle>
+          <DialogContent><iframe className="example-frame" src={currentExample} title="Design pattern implementation" /></DialogContent>
+        </Dialog>
+      </main>
     </ThemeProvider>
   );
-};
-
-export default DesignPatternTable;
+}
