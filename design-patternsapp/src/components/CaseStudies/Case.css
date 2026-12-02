@@ -1,0 +1,90 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+.case-studies-page {
+  --case-ink: #242238;
+  --case-muted: #77768a;
+  min-height: 100vh;
+  padding: clamp(24px, 5vw, 72px) 22px;
+  color: var(--case-ink);
+  background: #f7f6fb;
+  font-family: 'DM Sans', sans-serif;
+}
+.case-studies-shell { max-width: 1240px; margin: 0 auto; }
+.case-studies-hero { position: relative; overflow: hidden; margin-bottom: 38px; padding: clamp(28px, 5vw, 60px); border-radius: 28px; color: #fff; background: radial-gradient(circle at 86% 18%, rgba(196,174,255,.28), transparent 25%), linear-gradient(120deg, #211d37 0%, #38285f 55%, #563b87 100%); box-shadow: 0 24px 60px rgba(49, 36, 83, .18); }
+.case-studies-hero::after { position: absolute; right: -80px; bottom: -180px; width: 430px; height: 430px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; content: ''; box-shadow: 0 0 0 36px rgba(255,255,255,.025), 0 0 0 72px rgba(255,255,255,.02); pointer-events: none; }
+.case-studies-hero__eyebrow { color: #cbbaff; font-size: .73rem; font-weight: 800; letter-spacing: .16em; }
+.case-studies-hero__eyebrow span { padding: 0 6px; color: #8b78bd; }
+.case-studies-hero__title.MuiTypography-root { position: relative; z-index: 1; margin: 18px 0 12px; color: #fff; font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 6vw, 4.7rem); font-weight: 700; letter-spacing: -.065em; line-height: .99; }
+.case-studies-hero__title span { color: #c9b8ff; }
+.case-studies-hero__description.MuiTypography-root { max-width: 590px; color: #d7d0e7; font-size: 1.03rem; line-height: 1.7; }
+.case-studies-hero__path { display: flex; align-items: center; gap: 10px; margin-top: 27px; color: #e6e0f2; font-size: .8rem; font-weight: 650; }
+.case-studies-hero__path span { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid rgba(220,207,255,.45); border-radius: 50%; color: #e2d5ff; font-size: .68rem; }
+.case-studies-hero__path i { width: 28px; height: 1px; background: rgba(224,214,245,.34); }
+.case-studies-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 22px; }
+.case-card.MuiPaper-root { overflow: hidden; border: 1px solid #eae8f0; border-radius: 20px; background: #fff; box-shadow: 0 12px 35px rgba(37, 28, 73, .055); transition: transform 180ms ease, box-shadow 180ms ease; }
+.case-card.MuiPaper-root:hover { transform: translateY(-3px); box-shadow: 0 18px 42px rgba(37, 28, 73, .1); }
+.case-card__header { position: relative; padding: 25px 25px 18px; }
+.case-card--violet { --case-accent: #714ddb; --case-tint: #f2edff; }
+.case-card--teal { --case-accent: #0c8b87; --case-tint: #e8f7f5; }
+.case-card--amber { --case-accent: #cb7c2d; --case-tint: #fff4e8; }
+.case-card__title-row { display: flex; align-items: center; gap: 14px; }
+.case-card__icon { display: grid; width: 48px; height: 48px; flex: 0 0 auto; place-items: center; border-radius: 15px; color: var(--case-accent); background: var(--case-tint); }
+.case-card__icon svg { font-size: 25px; }
+.case-card__heading { min-width: 0; }
+.case-card__kicker { color: var(--case-accent); font-size: .65rem; font-weight: 800; letter-spacing: .1em; }
+.case-card__kicker span { padding: 0 3px; opacity: .6; }
+.case-card__title.MuiTypography-root { margin-top: 3px; color: #27243b; font-family: 'Space Grotesk', sans-serif; font-size: 1.42rem; font-weight: 700; letter-spacing: -.035em; }
+.case-card__index { margin-left: auto; color: #eeedf2; font-family: 'Space Grotesk', sans-serif; font-size: 2rem; font-weight: 700; }
+.case-card__subtitle.MuiTypography-root { margin: 13px 0 15px; color: var(--case-muted); font-size: .88rem; line-height: 1.55; }
+.case-card__prompt { padding: 12px 14px; border-left: 3px solid var(--case-accent); border-radius: 0 10px 10px 0; background: var(--case-tint); }
+.case-card__prompt > span { color: var(--case-accent); font-size: .62rem; font-weight: 800; letter-spacing: .1em; }
+.case-card__prompt p { margin: 5px 0 0; color: #4c495d; font-size: .82rem; line-height: 1.5; }
+.case-tabs.MuiTabs-root { min-height: 52px; border-top: 1px solid #f0eef4; border-bottom: 1px solid #f0eef4; }
+.case-tabs .MuiTabs-indicator { height: 3px; background: var(--case-accent); }
+.case-tabs .MuiTab-root { min-height: 52px; padding: 9px 5px; color: #8a8799; font-family: 'DM Sans', sans-serif; font-size: .72rem; font-weight: 700; text-transform: none; }
+.case-tabs .MuiTab-root.Mui-selected { color: var(--case-accent); }
+.case-tabs .MuiTab-iconWrapper { margin-right: 5px; font-size: 17px; }
+.case-card__content { min-height: 295px; padding: 20px 24px; }
+.approach-list { display: grid; gap: 13px; }
+.approach-step { display: grid; grid-template-columns: 31px 1fr; align-items: start; gap: 11px; }
+.approach-step__number { display: grid; width: 29px; height: 29px; place-items: center; border-radius: 9px; color: var(--case-accent); background: var(--case-tint); font-size: .7rem; font-weight: 800; }
+.approach-step p { margin: 3px 0 0; color: #555266; font-size: .83rem; line-height: 1.55; }
+.design-decisions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 5px; padding-top: 14px; border-top: 1px solid #f0eef4; }
+.design-decisions > strong { width: 100%; margin-bottom: 2px; color: #777487; font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; }
+.design-decisions .MuiChip-root { height: 24px; color: var(--case-accent); background: var(--case-tint); font-size: .67rem; font-weight: 650; }
+.section-intro { margin: 0 0 15px; color: #777487; font-size: .8rem; line-height: 1.5; }
+.entity-list { display: grid; gap: 9px; }
+.entity-row { display: grid; grid-template-columns: minmax(130px, .75fr) 1.25fr; align-items: center; gap: 12px; padding: 10px 11px; border: 1px solid #f0eef4; border-radius: 11px; background: #fff; }
+.entity-row > div { display: flex; align-items: center; gap: 7px; }
+.entity-row svg { color: var(--case-accent); font-size: 17px; }
+.entity-row strong { color: #373448; font-size: .76rem; }
+.entity-row p { margin: 0; color: #777487; font-size: .73rem; line-height: 1.4; }
+.code-section__intro { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 11px; }
+.code-section__intro > div { display: grid; gap: 3px; }
+.code-section__intro strong { color: #38354a; font-size: .85rem; }
+.code-section__intro span { color: #898698; font-size: .7rem; }
+.code-section__intro .MuiChip-root { height: 22px; color: var(--case-accent); background: var(--case-tint); font-size: .57rem; font-weight: 800; letter-spacing: .04em; }
+.case-code { max-height: 340px; overflow: auto; margin: 0; padding: 16px; border: 1px solid #302c42; border-radius: 12px; color: #e7e1f4; background: #211e2c; font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace; font-size: .7rem; line-height: 1.65; tab-size: 4; }
+.case-code code { font-family: inherit; }
+.code-note { margin: 10px 0 0; color: #8a8798; font-size: .68rem; line-height: 1.5; }
+.case-card__footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 18px; border-top: 1px solid #f0eef4; background: #fcfbfd; }
+.case-card__footer > span { display: flex; align-items: center; gap: 6px; color: #8a8798; font-size: .68rem; }
+.case-card__footer > span svg { color: var(--case-accent); font-size: 16px; }
+.case-next-button.MuiButton-root { color: var(--case-accent); font-size: .73rem; font-weight: 750; text-transform: none; }
+.case-next-button.MuiButton-root:hover { background: var(--case-tint); }
+.case-studies-footer { padding: 27px 12px 4px; color: #9692a3; font-size: .78rem; text-align: center; }
+
+@media (max-width: 900px) { .case-studies-grid { grid-template-columns: 1fr; } .case-card__content { min-height: 0; } }
+@media (max-width: 520px) {
+  .case-studies-page { padding: 14px 10px 24px; }
+  .case-studies-hero { margin-bottom: 20px; padding: 27px 22px; border-radius: 20px; }
+  .case-studies-hero__path { gap: 6px; font-size: .69rem; }
+  .case-studies-hero__path i { width: 13px; }
+  .case-card__header { padding: 19px 17px 15px; }
+  .case-card__title.MuiTypography-root { font-size: 1.2rem; }
+  .case-card__index { font-size: 1.5rem; }
+  .case-tabs .MuiTab-root { font-size: .62rem; }
+  .case-card__content { padding: 16px; }
+  .entity-row { grid-template-columns: 1fr; gap: 5px; }
+  .case-card__footer { align-items: flex-start; flex-direction: column; }
+}
