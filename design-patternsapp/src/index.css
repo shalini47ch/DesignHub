@@ -1,13 +1,93 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --page: #f7f7fb;
+  --surface: #ffffff;
+  --surface-raised: #fbfaff;
+  --text: #202034;
+  --muted: #73738a;
+  --line: #e9e8f0;
+  --accent: #6845d8;
+  --accent-strong: #5633c5;
+  --accent-soft: #f0ebff;
+  --teal: #087e8b;
+  --shadow: 0 16px 42px rgba(34, 27, 76, 0.07);
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+:root[data-theme="dark"] {
+  --page: #10111a;
+  --surface: #191b27;
+  --surface-raised: #202231;
+  --text: #f0eff8;
+  --muted: #aaa9bd;
+  --line: #303142;
+  --accent: #b19aff;
+  --accent-strong: #c1afff;
+  --accent-soft: #2c2540;
+  --teal: #6bd1dc;
+  --shadow: 0 18px 44px rgba(0, 0, 0, 0.22);
+}
+
+* { box-sizing: border-box; }
+html { min-width: 320px; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "DM Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+button, input, textarea, select { font: inherit; }
+a { color: inherit; }
+code, pre { font-family: "DM Mono", "SFMono-Regular", Consolas, monospace; }
+::selection { color: #fff; background: #6845d8; }
+:focus-visible { outline: 3px solid #8b70ef !important; outline-offset: 3px; }
+
+.app-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.main-content { flex: 1; width: 100%; }
+.skip-link { position: fixed; z-index: 20; top: 10px; left: 10px; padding: 10px 14px; border-radius: 9px; background: var(--text); color: var(--surface); transform: translateY(-160%); }
+.skip-link:focus { transform: translateY(0); }
+
+.site-header { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(18px); }
+.header-inner { width: min(1120px, calc(100% - 48px)); min-height: 72px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 30px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; flex-shrink: 0; }
+.brand-mark { width: 38px; height: 38px; display: grid; place-items: center; color: #fff; background: linear-gradient(145deg, #8868f0, #5633c5); border-radius: 12px; box-shadow: 0 6px 15px rgba(104, 69, 216, .23); }
+.brand-name { display: grid; color: var(--text); font-size: 17px; font-weight: 800; letter-spacing: -.7px; line-height: 1.05; }
+.brand-name > span { display: inline; color: var(--accent); }
+.brand-name small { margin-top: 5px; color: var(--muted); font: 500 9px/1 "DM Mono", monospace; letter-spacing: 1.1px; }
+.primary-navigation { display: flex; align-items: center; gap: 7px; }
+.nav-link { padding: 10px 12px; color: var(--muted); border-radius: 9px; font-size: 13px; font-weight: 600; text-decoration: none; transition: background .16s ease, color .16s ease; }
+.nav-link:hover, .nav-link.is-active { color: var(--accent); background: var(--accent-soft); }
+.theme-toggle, .icon-button { min-height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: var(--surface); cursor: pointer; }
+.theme-toggle { margin-left: 9px; font-size: 12px; font-weight: 700; }
+.theme-toggle:hover, .icon-button:hover { border-color: var(--accent); color: var(--accent); }
+.mobile-menu-toggle { display: none; }
+
+.site-footer { margin-top: 26px; border-top: 1px solid var(--line); background: var(--surface); }
+.footer-inner { width: min(1120px, calc(100% - 48px)); min-height: 66px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 18px; color: var(--text); font-size: 12px; font-weight: 700; }
+.footer-muted { color: var(--muted); font-weight: 400; }
+.footer-inner a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); text-decoration: none; }
+.footer-inner a:hover { text-decoration: underline; }
+
+/* Shared polish for the existing MUI-based learning pages. */
+.MuiPaper-root, .MuiCard-root { border-color: var(--line); }
+.MuiButton-root { border-radius: 10px; }
+.MuiTableContainer-root { border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.MuiTableCell-root { border-color: var(--line) !important; }
+.MuiInputBase-root { border-radius: 10px; }
+
+@media (max-width: 760px) {
+  .header-inner { width: min(100% - 32px, 1120px); min-height: 64px; flex-wrap: wrap; gap: 0; }
+  .mobile-menu-toggle { display: inline-flex; width: 42px; height: 42px; padding: 0; }
+  .primary-navigation { display: none; width: 100%; padding: 8px 0 14px; flex-direction: column; align-items: stretch; gap: 4px; }
+  .primary-navigation.is-open { display: flex; }
+  .nav-link { padding: 12px; }
+  .theme-toggle { justify-content: center; margin: 6px 0 0; }
+  .footer-inner { width: min(100% - 32px, 1120px); padding: 15px 0; align-items: flex-start; flex-direction: column; gap: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
 }
