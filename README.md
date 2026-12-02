@@ -111,19 +111,31 @@ DesignHub/
 
 ### Home
 
-> Add a screenshot of the redesigned home page here.
+<img width="948" height="416" alt="image" src="https://github.com/user-attachments/assets/b7ac7e15-7554-4d0c-8194-507e6b5e2719" />
+<img width="948" height="416" alt="image" src="https://github.com/user-attachments/assets/ed244ad8-c2df-4fa2-8289-0820acb78dbc" />
+
+
 
 ### 23-Day Pattern Journey
 
-> Add a screenshot of the pattern journey page here.
+<img width="945" height="415" alt="image" src="https://github.com/user-attachments/assets/a8b25d73-24c0-4dd0-abe1-188c19df1966" />
+<img width="947" height="413" alt="image" src="https://github.com/user-attachments/assets/0812e1c1-813f-4e35-a695-cea607ba693c" />
+
+
 
 ### Pattern Details
 
-> Add screenshots showing code, class diagram, and implementation views.
+<img width="673" height="353" alt="image" src="https://github.com/user-attachments/assets/08807133-d2a1-436a-8b04-b04e9a4e4ded" />
+<img width="626" height="295" alt="image" src="https://github.com/user-attachments/assets/f92460b3-8197-4bbc-aeda-39c4815a733b" />
+
+
 
 ### Case Studies
 
-> Add screenshots of Parking Lot, Amazon Locker, and Ride Sharing case studies.
+<img width="941" height="416" alt="image" src="https://github.com/user-attachments/assets/1cb3264a-2bcb-4bf6-8610-cf4d75339beb" />
+<img width="946" height="418" alt="image" src="https://github.com/user-attachments/assets/316214e9-92be-4d3c-aeeb-9a822a42d363" />
+
+
 
 > Tip: save images inside `docs/screenshots/` and replace the placeholders above with Markdown image links.
 
