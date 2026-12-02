@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <a href="https://design-hub-fronten-d-theta.vercel.app/">Live Demo</a> ·
+  <a href="https://design-hub-frontend-theta.vercel.app/">Live Demo</a> ·
   <a href="#features">Features</a> ·
   <a href="#screenshots">Screenshots</a> ·
   <a href="#run-locally">Run Locally</a>
