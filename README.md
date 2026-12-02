@@ -1,72 +1,194 @@
+<p align="center">
+  <img src="https://img.shields.io/badge/React-18-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Material%20UI-6-007FFF?style=for-the-badge&logo=mui&logoColor=white" alt="Material UI" />
+  <img src="https://img.shields.io/badge/Node.js-Backend-339933?style=for-the-badge&logo=nodedotjs&logoColor=white" alt="Node.js" />
+  <img src="https://img.shields.io/badge/MongoDB-Database-47A248?style=for-the-badge&logo=mongodb&logoColor=white" alt="MongoDB" />
+  <img src="https://img.shields.io/badge/Vercel-Deployed-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
+</p>
 
-# Design Pattern Hub
+<h1 align="center">DesignHub</h1>
 
-**Design Pattern Hub** is a full-stack web application designed to help developers learn and master all 23 GoF (Gang of Four) software design patterns. The platform provides detailed explanations, code examples, class diagrams, and real-life use cases for each pattern. Additionally, users can track their learning progress, mark favorite patterns, and dive into comprehensive case studies of systems like Amazon Locker and Library Management.
+<p align="center">
+  <strong>A practical, visual learning platform for mastering software design patterns and low-level system design.</strong>
+</p>
 
-## Live Link
+<p align="center">
+  <a href="https://design-hub-fronten-d-theta.vercel.app/">Live Demo</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#run-locally">Run Locally</a>
+</p>
 
-https://design-hub-frontend-theta.vercel.app/
+---
+
+## About
+
+**DesignHub** helps developers learn object-oriented design through a 23-day pattern journey, real-world implementations, interactive learning tools, and guided low-level design case studies.
+
+Instead of presenting isolated definitions, the platform connects each concept to:
+
+- A clear explanation
+- Python implementation examples
+- UML-style class diagrams
+- Real-world use cases
+- Favorites and learning progress tracking
+- Low-level design interview practice
+
+## Live Application
+
+Visit the deployed project:
+
+**https://design-hub-fronten-d-theta.vercel.app/**
 
 ## Features
 
-- **23 Design Patterns**: Explore all 23 design patterns across Creational, Structural, and Behavioral categories.
-- **Code and Class Diagrams**: Each pattern comes with code implementation and UML class diagrams for easy comprehension.
-- **Real-Life Implementations**: Understand how design patterns apply in real-world software solutions.
-- **Favorites**: Mark design patterns as favorites for quick reference.
-- **Day-wise Learning**: Follow a structured learning path where you can mark patterns as completed day by day.
-- **Case Studies**:
-  - **Amazon Locker System**: Learn how design patterns are applied in the architecture of Amazon Locker.
-  - **Library Management System**: Explore the use of design patterns in a typical library management system.
-- **Quiz**: Test your knowledge with an interactive quiz at the end of the learning journey.
+### Design Pattern Journey
+
+- Explore 23 Gang of Four design patterns
+- Organized into Creational, Structural, and Behavioral categories
+- Search patterns by name
+- Filter by category
+- Track completed patterns
+- Save patterns to a favorites list
+- View source code, class diagrams, and implementation examples
+
+### Low-Level Design Case Studies
+
+Study complete system-design challenges in a guided format:
+
+1. Understand the problem
+2. Identify the important entities
+3. Explore design decisions
+4. Review a starter implementation
+
+The redesigned case-study experience includes:
+
+- **Parking Lot**
+- **Amazon Locker**
+- **Ride Sharing**
+
+### Additional Learning Tools
+
+- Interactive quiz
+- Learning progress tracking
+- Real-world implementation examples
+- Centralized navigation for all learning resources
 
 ## Technology Stack
 
-- **Frontend**: React.js,Material UI
-- **Backend**: Node.js, Express.js
-- **Database**: MongoDB
-- **Deployment**: Vercel
+| Area | Technology |
+| --- | --- |
+| Frontend | React 18, Material UI 6, Emotion |
+| Routing | React Router DOM |
+| HTTP requests | Axios |
+| Icons | Material UI Icons, Lucide React |
+| Backend | Node.js, Express |
+| Database | MongoDB |
+| Hosting | Vercel |
 
+## Project Structure
 
+```text
+DesignHub/
+├── backend/
+│   ├── controller/
+│   ├── db/
+│   ├── model/
+│   ├── routes/
+│   └── server.js
+├── design-patternsapp/
+│   ├── public/
+│   └── src/
+│       ├── components/
+│       ├── classdiagram/
+│       ├── implementation/
+│       └── images/
+├── LICENSE
+└── README.md
+```
 
-## How to Use
+## Screenshots
 
-1. Browse the list of 23 design patterns.
-2. For each design pattern, explore:
-   - Code Implementation
-   - Class Diagrams
-   - Real-Life Use Cases
-3. Add design patterns to your favorites for quick access.
-4. Follow a day-wise learning schedule to track your progress.
-5. Study detailed case studies of Amazon Locker and Library Management Systems.
-6. Complete the quiz to evaluate your understanding of the design patterns.
+### Home
 
-## Snapshots 
+> Add a screenshot of the redesigned home page here.
 
-### HomePage
-<img width="941" alt="image" src="https://github.com/user-attachments/assets/1b86e1fe-92c3-4398-b2ff-69573fd9f094">
+### 23-Day Pattern Journey
 
-### DesignPatternPage
-<img width="451" alt="image" src="https://github.com/user-attachments/assets/9b070042-2563-47fb-8d18-d63658daef6f">
-<img width="674" alt="image" src="https://github.com/user-attachments/assets/4682b443-d3b7-481e-aa22-3b7d0ba0c757">
-<img width="661" alt="image" src="https://github.com/user-attachments/assets/e5a0bdbc-3fba-427d-89ca-ced334e78f35">
+> Add a screenshot of the pattern journey page here.
 
-### Added to Favorites
+### Pattern Details
 
-<img width="914" alt="image" src="https://github.com/user-attachments/assets/134df8ae-8476-4a56-aa11-469b5af153db">
+> Add screenshots showing code, class diagram, and implementation views.
 
-### RealLife Implementation
+### Case Studies
 
-<img width="667" alt="image" src="https://github.com/user-attachments/assets/f45acd1b-e498-404b-8be3-5360b60d8667">
+> Add screenshots of Parking Lot, Amazon Locker, and Ride Sharing case studies.
 
+> Tip: save images inside `docs/screenshots/` and replace the placeholders above with Markdown image links.
 
-## Case Study
+## Run Locally
 
-<img width="924" alt="image" src="https://github.com/user-attachments/assets/599661fd-290d-49b3-9979-48f0e4dde462">
-<img width="938" alt="image" src="https://github.com/user-attachments/assets/beeedfed-b464-4cc3-aa21-cc9489651552">
+### Prerequisites
 
-## Test Your Knowledge
+- Node.js 18 or newer
+- npm
+- MongoDB instance for backend features
 
-<img width="953" alt="image" src="https://github.com/user-attachments/assets/37fa8007-d433-46f6-9ca1-dc35584cb7b9">
+### 1. Clone the repository
 
+```bash
+git clone https://github.com/shalini47ch/DesignHub.git
+cd DesignHub
+```
 
+### 2. Start the frontend
 
+```bash
+cd design-patternsapp
+npm install
+npm start
+```
+
+Open **http://localhost:3000**.
+
+### 3. Start the backend
+
+In a separate terminal:
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+Create the required backend environment configuration before starting the server, including your MongoDB connection string.
+
+## Available Frontend Scripts
+
+From `design-patternsapp/`:
+
+```bash
+npm start      # Start the development server
+npm run build  # Create an optimized production build
+npm test       # Run the test suite
+```
+
+## Contributing
+
+Contributions are welcome.
+
+1. Fork the repository
+2. Create a feature branch
+3. Commit your changes
+4. Open a pull request
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
+
+## Author
+
+**Shalini Choudhary**
+
+- GitHub: [@shalini47ch](https://github.com/shalini47ch)
