@@ -1,19 +1,14 @@
 import React from "react";
-import { Box, Typography } from "@mui/material";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
-const Footer = () => {
+export default function Footer() {
   return (
-    <>
-      <Box
-        component="footer"
-        sx={{ bgcolor: "background.paper", py: 2, textAlign: "center" }}
-      
-      >
-        <Typography variant="body2" color="text.secondary">
-          © 2024 Made with ❤️ by Shalini
-        </Typography>
-      </Box>
-    </>
+    <footer className="site-footer">
+      <div className="footer-inner">
+        <span>DesignHub <span className="footer-muted">· A field guide to thoughtful software design</span></span>
+        <Link to="/patterns">Keep exploring <ArrowUpRight size={15} /></Link>
+      </div>
+    </footer>
   );
-};
-export default Footer;
+}
